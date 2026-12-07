@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twin Draw · 双窗牌匣</title><link rel="stylesheet" href="table.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twin Draw · 双窗牌匣</title><link rel="stylesheet" href="table.css"><link rel="stylesheet" href="blind.css"></head>
 <body>
 <header><div><h1>Twin Draw</h1><p>双窗牌匣</p></div><div class="actions"><button id="save">存班档</button><label class="file">重开班档<input type="file" id="open" accept=".json,application/json"></label></div></header>
 <main>
- <nav aria-label="牌室"><button data-tab="press" aria-selected="true">装牌</button><button data-tab="draw" aria-selected="false">抽验</button><button data-tab="gate" aria-selected="false">验门</button></nav>
+ <nav aria-label="牌室"><button data-tab="press" aria-selected="true">装牌</button><button data-tab="draw" aria-selected="false">抽验</button><button data-tab="gate" aria-selected="false">验门</button><button data-tab="blind" aria-selected="false">蒙右窗抢报</button></nav>
  <p id="message" role="status"></p>
  <section id="press"><div class="line"><h2>装牌</h2><div class="actions"><select id="origin" aria-label="原匣"></select><button id="new">开一只空匣</button></div></div>
   <div class="layout"><article class="panel"><h3 id="case-id"></h3><ul id="slots" class="cards" aria-label="四个实际装位"></ul><p id="cost"></p><p id="seal"></p><button id="pack-csv">导实装 CSV</button></article>
@@ -18,6 +18,8 @@
  <section id="gate" hidden><div class="line"><h2>独立验门</h2><p id="gate-source"></p></div>
  <div class="layout"><article class="panel"><h3>过实牌</h3><div class="actions"><select id="gate-select" aria-label="验门"></select><button id="start-gate">接当前封匣</button><button id="gate-next">实过下一张</button></div><p id="gate-status"></p><div class="scroll"><table><thead><tr><th>槽</th><th>牌</th><th>左</th><th>右</th><th>门片</th></tr></thead><tbody id="readings"></tbody></table></div><button id="gate-csv">导原验门 CSV</button></article>
  <article class="panel"><h3>同匣门档</h3><ul id="logs"></ul></article></div></section>
+ <section id="blind" hidden aria-label="蒙右窗抢报新局"><div id="blind-root"></div></section>
 </main>
 <script type="module" src="src/app.mjs"></script>
+<script type="module" src="src/blind-app.mjs"></script>
 </body></html>
